@@ -1,16 +1,16 @@
-<section class="about-section py-110 bg-img" data-background-image="{{ asset('assets/images/thumbs/about-bg.png') }}">
+<section class="about-section py-110 bg-img" data-background-image="asset('assets/images/thumbs/about-bg.png')">
     <div class="container">
         <div class="row align-items-center flex-wrap-reverse">
             <div class="col-xl-6 col-lg-5">
                 <div class="about-thumb">
-                    <img src="{{ $section && $section->image ? asset($section->image) : asset('assets/images/thumbs/about.png') }}" alt="" height="500" width="500">
+                    <img src="{{ asset($about?->image ?? 'assets/images/thumbs/about.png') }}" alt="About Image">
                 </div>
             </div>
             <div class="col-xl-6 col-lg-7">
                 <div class="about-content">
-                    <h2 class="about-content__title">{{ $section->heading ?? 'Best Sass Software For Your Appointment  Service ' }}</h2>
+                    <h2 class="about-content__title">{{ $about->heading ?? 'Hello World' }}</h2>
                     <p class="about-content__desc">
-                        {{ $section->paragraph ?? "AppoinLab appoinLab software for the process of scheduling and managing appointments, bookings, and reservations for businesses and organizations. These software tools are used across various industries to automate and organize the appointment-setting process, making it more efficient for both service providers and clients. Here are some key features and benefits commonly associated with appointment software:" }}
+                        {{ $about->description ?? 'AppoinLab appoinLab software for the process of scheduling and managing appointments, bookings, and reservations for businesses and organizations. These software tools are used across various industries to automate and organize the appointment-setting process, making it more efficient for both service providers and clients. Here are some key features and benefits commonly associated with appointment software:' }}
                     </p>
                     <ul class="about-content__list">
                         <li class="about-content__list-item">
@@ -55,6 +55,3 @@
         </div>
     </div>
 </section>
-
-
-{{-- assets/images/thumbs/about.png --}}

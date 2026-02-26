@@ -3,7 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-12">
                 <div class="section-heading">
-                    <h5 class="section-heading__title">@lang('Trusted by ')<span class="text--base">@lang('95,000+')</span>@lang(' businesses')</h5>
+                    <h5 class="section-heading__title">{{ $coverage->title ?? 'Trusted by ' }}<span class="text--base">{{ $coverage->highlight ?? '95,000+' }}</span>businesses</h5>
                 </div>
             </div>
         </div>
@@ -18,3 +18,5 @@
         </div>
     </div>
 </div>
+
+

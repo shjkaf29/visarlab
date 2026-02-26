@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('section', function (Blueprint $table) {
+        Schema::create('videos', function (Blueprint $table) {
             $table->id();
-            $table->string('heading')->nullable();
-            $table->text('paragraph')->nullable();
+            $table->string('heading');
+            $table->text('description');
             $table->string('image')->nullable();
             $table->timestamps();
         });
@@ -23,8 +23,9 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
+    
     public function down(): void
     {
-        Schema::dropIfExists('section');
+        Schema::dropIfExists('videos');
     }
 };

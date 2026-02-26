@@ -3,42 +3,44 @@
 namespace App\Http\Controllers\AdminController;
 
 use App\Http\Controllers\Controller;
-use App\Models\Banner;
 use Illuminate\Http\Request;
+use App\Models\Banner;
 
 class BannerController extends Controller
 {
-    public function banner()
-    {
+    public function banner(){
         $banner = Banner::first();
-        return view('admin.pages.banner', compact('banner'));
+        return view('admin.pages.banner',compact('banner'));
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request){
         $request->validate([
-            'heading' => 'nullable|string|max:255',
-            'subheading' => 'nullable|string|max:255',
-            'paragraph' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'small_heading' => 'required|string|max:255',
+            'heading' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg|max:2048'
         ]);
+
+        $imagePath=null;
+
+        if($request->hasFile('image')){
+            $imagePath = $request->file('image')->store('photos','public');
+        }
 
         $banner = Banner::firstOrNew();
 
-        $banner->heading = $request->heading;
-        $banner->subheading = $request->subheading;
-        $banner->paragraph = $request->paragraph;
+        $banner->small_heading = $request->small_heading;
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $fileName = time().'_'.$file->getClientOriginerName();
-            $file = move(public_path('uploads/sections'), $filename);
-            $banner->image = 'uploads/sections/'.$filename;
-        }
+        $banner->heading = $request->heading;
+
+        $banner->image = $imagePath;
+
+        $banner->description = $request->description;
+
 
         $banner->save();
 
-        return redirect()->back()->with('message', 'Banner Section Updated Successfully');
-
+        return redirect()->back()->with('Success','Successfully dumped in database');
     }
+
 }

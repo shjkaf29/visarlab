@@ -6,7 +6,7 @@
 
         <!-- Sidebar Logo -->
         <div class="sidebar-logo">
-            <a href="#" class="sidebar-logo__link">
+            <a href="{{ route('admin.pages.home') }}" class="sidebar-logo__link">
                 <img src="{{ asset('assets/images/logo/logo.png')}}" alt="Logo">
             </a>
         </div>
@@ -43,47 +43,47 @@
                             </a>
                         </li>
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.beneficial') }}" class="sidebar-submenu-list__link text-light">
                                 Beneficial
                             </a>
                         </li>
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.benefit') }}" class="sidebar-submenu-list__link text-light">
                                 Benefit
                             </a>
                         </li>
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.coverage') }}" class="sidebar-submenu-list__link text-light">
                                 Coverage
                             </a>
                         </li>
 
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.faq') }}" class="sidebar-submenu-list__link text-light">
                                 FAQ
                             </a>
                         </li>
 
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.feature') }}" class="sidebar-submenu-list__link text-light">
                                 Feature
                             </a>
                         </li>
 
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.pricing') }}" class="sidebar-submenu-list__link text-light">
                                 Pricing
                             </a>
                         </li>
 
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.testimonials') }}" class="sidebar-submenu-list__link text-light">
                                 Testimonials
                             </a>
                         </li>
 
                         <li class="sidebar-submenu-list__item">
-                            <a href="#" class="sidebar-submenu-list__link text-light">
+                            <a href="{{ route('admin.pages.video') }}" class="sidebar-submenu-list__link text-light">
                                 Video
                             </a>
                         </li>
